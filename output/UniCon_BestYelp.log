@@ -1,0 +1,125 @@
+2026-01-15 23:18:19,319 - Namespace(data_dir='./data/', output_dir='output/', data_name='Yelp', do_eval=False, load_model=None, train_name='Hyper_ab_Yelp_gsac', num_items=10, num_users=30432, learner='Adam', lr=0.0001, batch_size=256, epochs=200, no_cuda=False, log_freq=1, patience=10, num_workers=8, seed=42, weight_decay=0.0, adam_beta1=0.9, adam_beta2=0.999, gpu_id='0', variance=5, model_type='UniCon_TV', max_seq_length=50, hidden_size=64, num_hidden_layers=2, hidden_act='gelu', num_attention_heads=2, attention_probs_dropout_prob=0.5, hidden_dropout_prob=0.3, initializer_range=0.02, M=16, reg_weight=0.001, tau=1.0, lmd=0.1, lmd_sem=0.1, ssl='us_x', sim='dot', cuda_condition=True, data_file='./data/Yelp.txt', item_size=20034, same_target_path='./data/Yelp_same_target.npy')
+2026-01-15 23:18:19,822 - UniCon_TV(
+  (item_embeddings): Embedding(20034, 64, padding_idx=0)
+  (position_embeddings): Embedding(50, 64)
+  (LayerNorm): LayerNorm()
+  (dropout): Dropout(p=0.3, inplace=False)
+  (item_encoder): NVRecEncoder(
+    (blocks): ModuleList(
+      (0-1): 2 x NVRecBlock(
+        (layer): NVRecLayer(
+          (out_dropout): Dropout(p=0.3, inplace=False)
+          (LayerNorm): LayerNorm()
+        )
+        (feed_forward): FeedForward(
+          (dense_1): Linear(in_features=64, out_features=256, bias=True)
+          (dense_2): Linear(in_features=256, out_features=64, bias=True)
+          (LayerNorm): LayerNorm()
+          (dropout): Dropout(p=0.3, inplace=False)
+        )
+      )
+    )
+  )
+  (aug_nce_fct): CrossEntropyLoss()
+)
+2026-01-15 23:19:57,794 - {'epoch': 0}
+2026-01-15 23:20:15,419 - {'Epoch': 0, 'HR@5': '0.0065', 'NDCG@5': '0.0042', 'HR@10': '0.0101', 'NDCG@10': '0.0054', 'HR@20': '0.0164', 'NDCG@20': '0.0069'}
+2026-01-15 23:20:15,422 - Validation score increased.  Saving model ...
+2026-01-15 23:21:58,658 - {'epoch': 1}
+2026-01-15 23:22:15,966 - {'Epoch': 1, 'HR@5': '0.0067', 'NDCG@5': '0.0044', 'HR@10': '0.0106', 'NDCG@10': '0.0056', 'HR@20': '0.0173', 'NDCG@20': '0.0073'}
+2026-01-15 23:22:15,969 - Validation score increased.  Saving model ...
+2026-01-15 23:23:44,744 - {'epoch': 2}
+2026-01-15 23:24:01,811 - {'Epoch': 2, 'HR@5': '0.0130', 'NDCG@5': '0.0082', 'HR@10': '0.0222', 'NDCG@10': '0.0111', 'HR@20': '0.0348', 'NDCG@20': '0.0143'}
+2026-01-15 23:24:01,814 - Validation score increased.  Saving model ...
+2026-01-15 23:25:23,646 - {'epoch': 3}
+2026-01-15 23:25:38,952 - {'Epoch': 3, 'HR@5': '0.0165', 'NDCG@5': '0.0104', 'HR@10': '0.0272', 'NDCG@10': '0.0138', 'HR@20': '0.0449', 'NDCG@20': '0.0182'}
+2026-01-15 23:25:38,954 - Validation score increased.  Saving model ...
+2026-01-15 23:26:56,273 - {'epoch': 4}
+2026-01-15 23:27:11,455 - {'Epoch': 4, 'HR@5': '0.0174', 'NDCG@5': '0.0111', 'HR@10': '0.0291', 'NDCG@10': '0.0149', 'HR@20': '0.0481', 'NDCG@20': '0.0196'}
+2026-01-15 23:27:11,458 - Validation score increased.  Saving model ...
+2026-01-15 23:28:26,771 - {'epoch': 5}
+2026-01-15 23:28:41,431 - {'Epoch': 5, 'HR@5': '0.0195', 'NDCG@5': '0.0125', 'HR@10': '0.0327', 'NDCG@10': '0.0167', 'HR@20': '0.0537', 'NDCG@20': '0.0220'}
+2026-01-15 23:28:41,433 - Validation score increased.  Saving model ...
+2026-01-15 23:29:58,421 - {'epoch': 6}
+2026-01-15 23:30:14,251 - {'Epoch': 6, 'HR@5': '0.0207', 'NDCG@5': '0.0131', 'HR@10': '0.0362', 'NDCG@10': '0.0180', 'HR@20': '0.0589', 'NDCG@20': '0.0236'}
+2026-01-15 23:30:14,254 - Validation score increased.  Saving model ...
+2026-01-15 23:31:30,098 - {'epoch': 7}
+2026-01-15 23:31:45,393 - {'Epoch': 7, 'HR@5': '0.0214', 'NDCG@5': '0.0135', 'HR@10': '0.0373', 'NDCG@10': '0.0186', 'HR@20': '0.0620', 'NDCG@20': '0.0248'}
+2026-01-15 23:31:45,398 - Validation score increased.  Saving model ...
+2026-01-15 23:33:02,589 - {'epoch': 8}
+2026-01-15 23:33:17,021 - {'Epoch': 8, 'HR@5': '0.0220', 'NDCG@5': '0.0141', 'HR@10': '0.0397', 'NDCG@10': '0.0198', 'HR@20': '0.0661', 'NDCG@20': '0.0264'}
+2026-01-15 23:33:17,023 - Validation score increased.  Saving model ...
+2026-01-15 23:34:34,275 - {'epoch': 9}
+2026-01-15 23:34:50,274 - {'Epoch': 9, 'HR@5': '0.0244', 'NDCG@5': '0.0152', 'HR@10': '0.0420', 'NDCG@10': '0.0209', 'HR@20': '0.0707', 'NDCG@20': '0.0281'}
+2026-01-15 23:34:50,275 - Validation score increased.  Saving model ...
+2026-01-15 23:36:06,801 - {'epoch': 10}
+2026-01-15 23:36:22,917 - {'Epoch': 10, 'HR@5': '0.0248', 'NDCG@5': '0.0156', 'HR@10': '0.0441', 'NDCG@10': '0.0218', 'HR@20': '0.0724', 'NDCG@20': '0.0289'}
+2026-01-15 23:36:22,919 - Validation score increased.  Saving model ...
+2026-01-15 23:37:39,128 - {'epoch': 11}
+2026-01-15 23:37:54,668 - {'Epoch': 11, 'HR@5': '0.0262', 'NDCG@5': '0.0163', 'HR@10': '0.0455', 'NDCG@10': '0.0224', 'HR@20': '0.0750', 'NDCG@20': '0.0299'}
+2026-01-15 23:37:54,670 - Validation score increased.  Saving model ...
+2026-01-15 23:39:19,132 - {'epoch': 12}
+2026-01-15 23:39:33,472 - {'Epoch': 12, 'HR@5': '0.0279', 'NDCG@5': '0.0174', 'HR@10': '0.0470', 'NDCG@10': '0.0235', 'HR@20': '0.0768', 'NDCG@20': '0.0310'}
+2026-01-15 23:39:33,474 - Validation score increased.  Saving model ...
+2026-01-15 23:40:49,670 - {'epoch': 13}
+2026-01-15 23:41:04,400 - {'Epoch': 13, 'HR@5': '0.0280', 'NDCG@5': '0.0175', 'HR@10': '0.0486', 'NDCG@10': '0.0242', 'HR@20': '0.0789', 'NDCG@20': '0.0318'}
+2026-01-15 23:41:04,402 - Validation score increased.  Saving model ...
+2026-01-15 23:42:19,712 - {'epoch': 14}
+2026-01-15 23:42:34,493 - {'Epoch': 14, 'HR@5': '0.0290', 'NDCG@5': '0.0181', 'HR@10': '0.0503', 'NDCG@10': '0.0249', 'HR@20': '0.0798', 'NDCG@20': '0.0323'}
+2026-01-15 23:42:34,498 - Validation score increased.  Saving model ...
+2026-01-15 23:43:48,161 - {'epoch': 15}
+2026-01-15 23:44:02,826 - {'Epoch': 15, 'HR@5': '0.0298', 'NDCG@5': '0.0185', 'HR@10': '0.0510', 'NDCG@10': '0.0252', 'HR@20': '0.0811', 'NDCG@20': '0.0328'}
+2026-01-15 23:44:02,828 - Validation score increased.  Saving model ...
+2026-01-15 23:45:19,549 - {'epoch': 16}
+2026-01-15 23:45:34,905 - {'Epoch': 16, 'HR@5': '0.0305', 'NDCG@5': '0.0189', 'HR@10': '0.0516', 'NDCG@10': '0.0257', 'HR@20': '0.0822', 'NDCG@20': '0.0334'}
+2026-01-15 23:45:34,912 - Validation score increased.  Saving model ...
+2026-01-15 23:46:50,034 - {'epoch': 17}
+2026-01-15 23:47:04,778 - {'Epoch': 17, 'HR@5': '0.0311', 'NDCG@5': '0.0193', 'HR@10': '0.0520', 'NDCG@10': '0.0260', 'HR@20': '0.0826', 'NDCG@20': '0.0337'}
+2026-01-15 23:47:04,783 - Validation score increased.  Saving model ...
+2026-01-15 23:48:21,018 - {'epoch': 18}
+2026-01-15 23:48:35,728 - {'Epoch': 18, 'HR@5': '0.0308', 'NDCG@5': '0.0196', 'HR@10': '0.0513', 'NDCG@10': '0.0262', 'HR@20': '0.0822', 'NDCG@20': '0.0340'}
+2026-01-15 23:48:35,737 - Validation score increased.  Saving model ...
+2026-01-15 23:49:51,141 - {'epoch': 19}
+2026-01-15 23:50:05,153 - {'Epoch': 19, 'HR@5': '0.0306', 'NDCG@5': '0.0192', 'HR@10': '0.0521', 'NDCG@10': '0.0261', 'HR@20': '0.0823', 'NDCG@20': '0.0337'}
+2026-01-15 23:50:05,157 - EarlyStopping counter: 1 out of 10
+2026-01-15 23:51:21,154 - {'epoch': 20}
+2026-01-15 23:51:35,413 - {'Epoch': 20, 'HR@5': '0.0313', 'NDCG@5': '0.0197', 'HR@10': '0.0517', 'NDCG@10': '0.0262', 'HR@20': '0.0817', 'NDCG@20': '0.0338'}
+2026-01-15 23:51:35,414 - EarlyStopping counter: 2 out of 10
+2026-01-15 23:52:50,195 - {'epoch': 21}
+2026-01-15 23:53:05,076 - {'Epoch': 21, 'HR@5': '0.0316', 'NDCG@5': '0.0199', 'HR@10': '0.0510', 'NDCG@10': '0.0261', 'HR@20': '0.0824', 'NDCG@20': '0.0340'}
+2026-01-15 23:53:05,080 - Validation score increased.  Saving model ...
+2026-01-15 23:54:21,041 - {'epoch': 22}
+2026-01-15 23:54:35,760 - {'Epoch': 22, 'HR@5': '0.0310', 'NDCG@5': '0.0196', 'HR@10': '0.0506', 'NDCG@10': '0.0259', 'HR@20': '0.0827', 'NDCG@20': '0.0339'}
+2026-01-15 23:54:35,762 - EarlyStopping counter: 1 out of 10
+2026-01-15 23:55:50,460 - {'epoch': 23}
+2026-01-15 23:56:04,930 - {'Epoch': 23, 'HR@5': '0.0310', 'NDCG@5': '0.0197', 'HR@10': '0.0506', 'NDCG@10': '0.0259', 'HR@20': '0.0826', 'NDCG@20': '0.0340'}
+2026-01-15 23:56:04,931 - EarlyStopping counter: 2 out of 10
+2026-01-15 23:57:19,253 - {'epoch': 24}
+2026-01-15 23:57:34,335 - {'Epoch': 24, 'HR@5': '0.0313', 'NDCG@5': '0.0198', 'HR@10': '0.0504', 'NDCG@10': '0.0259', 'HR@20': '0.0819', 'NDCG@20': '0.0338'}
+2026-01-15 23:57:34,337 - EarlyStopping counter: 3 out of 10
+2026-01-15 23:58:49,595 - {'epoch': 25}
+2026-01-15 23:59:04,600 - {'Epoch': 25, 'HR@5': '0.0306', 'NDCG@5': '0.0195', 'HR@10': '0.0508', 'NDCG@10': '0.0260', 'HR@20': '0.0820', 'NDCG@20': '0.0338'}
+2026-01-15 23:59:04,602 - EarlyStopping counter: 4 out of 10
+2026-01-16 00:00:43,519 - {'epoch': 26}
+2026-01-16 00:01:02,606 - {'Epoch': 26, 'HR@5': '0.0304', 'NDCG@5': '0.0192', 'HR@10': '0.0506', 'NDCG@10': '0.0257', 'HR@20': '0.0814', 'NDCG@20': '0.0334'}
+2026-01-16 00:01:02,616 - EarlyStopping counter: 5 out of 10
+2026-01-16 00:04:44,565 - {'epoch': 27}
+2026-01-16 00:05:04,049 - {'Epoch': 27, 'HR@5': '0.0305', 'NDCG@5': '0.0193', 'HR@10': '0.0506', 'NDCG@10': '0.0258', 'HR@20': '0.0800', 'NDCG@20': '0.0331'}
+2026-01-16 00:05:04,055 - EarlyStopping counter: 6 out of 10
+2026-01-16 00:07:46,801 - {'epoch': 28}
+2026-01-16 00:08:13,097 - {'Epoch': 28, 'HR@5': '0.0308', 'NDCG@5': '0.0196', 'HR@10': '0.0500', 'NDCG@10': '0.0258', 'HR@20': '0.0800', 'NDCG@20': '0.0334'}
+2026-01-16 00:08:13,103 - EarlyStopping counter: 7 out of 10
+2026-01-16 00:10:34,355 - {'epoch': 29}
+2026-01-16 00:10:56,937 - {'Epoch': 29, 'HR@5': '0.0298', 'NDCG@5': '0.0190', 'HR@10': '0.0499', 'NDCG@10': '0.0255', 'HR@20': '0.0803', 'NDCG@20': '0.0331'}
+2026-01-16 00:10:56,939 - EarlyStopping counter: 8 out of 10
+2026-01-16 00:12:59,866 - {'epoch': 30}
+2026-01-16 00:13:22,210 - {'Epoch': 30, 'HR@5': '0.0302', 'NDCG@5': '0.0192', 'HR@10': '0.0499', 'NDCG@10': '0.0255', 'HR@20': '0.0791', 'NDCG@20': '0.0329'}
+2026-01-16 00:13:22,217 - EarlyStopping counter: 9 out of 10
+2026-01-16 00:14:58,159 - {'epoch': 31}
+2026-01-16 00:15:18,890 - {'Epoch': 31, 'HR@5': '0.0295', 'NDCG@5': '0.0190', 'HR@10': '0.0498', 'NDCG@10': '0.0254', 'HR@20': '0.0798', 'NDCG@20': '0.0330'}
+2026-01-16 00:15:18,892 - EarlyStopping counter: 10 out of 10
+2026-01-16 00:15:18,892 - Early stopping
+2026-01-16 00:15:18,892 - ---------------Test Score---------------
+2026-01-16 00:15:37,575 - {'Epoch': 0, 'HR@5': '0.0306', 'NDCG@5': '0.0190', 'HR@10': '0.0485', 'NDCG@10': '0.0248', 'HR@20': '0.0776', 'NDCG@20': '0.0320'}
+2026-01-16 00:15:37,580 - Hyper_ab_Yelp_gsac
+2026-01-16 00:15:37,580 - {'Epoch': 0, 'HR@5': '0.0306', 'NDCG@5': '0.0190', 'HR@10': '0.0485', 'NDCG@10': '0.0248', 'HR@20': '0.0776', 'NDCG@20': '0.0320'}
